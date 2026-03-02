@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OKITAKOY AI - Connexion WhatsApp</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      padding: 32px;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .title {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .title span {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 16px;
+    }
+
+    .ai-rotation {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 24px 0;
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 50px;
+    }
+
+    .ai-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ai-emoji {
+      font-size: 28px;
+    }
+
+    .ai-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 16px;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102,126,234,0.4);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .code-container {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      display: none;
+    }
+
+    .code-title {
+      text-align: center;
+      color: #28a745;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .code-display {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 32px;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 8px;
+      color: #28a745;
+      border: 3px dashed #28a745;
+      font-family: monospace;
+    }
+
+    .instructions {
+      margin: 20px 0;
+      padding: 20px;
+      background: #e8f4fd;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .instructions h3 {
+      color: #0366d6;
+      margin-bottom: 12px;
+    }
+
+    .instructions ol {
+      margin-left: 20px;
+      color: #333;
+    }
+
+    .instructions li {
+      margin: 8px 0;
+    }
+
+    .loading {
+      text-align: center;
+      margin: 20px 0;
+      display: none;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .error {
+      color: #dc3545;
+      background: #f8d7da;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 12px 0;
+      display: none;
+      text-align: center;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 2px solid #e0e0e0;
+    }
+
+    .feature {
+      text-align: center;
+    }
+
+    .feature i {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .feature span {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      color: #999;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">OKITAKOY <span>AI</span></div>
+      <div class="subtitle">Assistant WhatsApp Intelligent 24/7</div>
+    </div>
+
+    <div class="ai-rotation">
+      <div class="ai-item">
+        <div class="ai-emoji">🤖</div>
+        <div class="ai-name">Shizo</div>
+      </div>
+      <div class="ai-item">
+        <div class="ai-emoji">🎭</div>
+        <div class="ai-name">Delirius</div>
+      </div>
+      <div class="ai-item">
+        <div class="ai-emoji">⚡</div>
+        <div class="ai-name">Worker</div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>📱 Ton numéro WhatsApp (international)</label>
+      <input type="tel" id="phoneNumber" placeholder="243XXXXXXXXX" value="243">
+    </div>
+
+    <button id="generateBtn" onclick="generateCode()">
+      🔑 Générer le code de connexion
+    </button>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Génération du code en cours...</p>
+    </div>
+
+    <div class="code-container" id="codeContainer">
+      <div class="code-title">✅ Ton code de connexion</div>
+      <div class="code-display" id="codeDisplay"></div>
+    </div>
+
+    <div class="instructions" id="instructions">
+      <h3>📱 Comment connecter :</h3>
+      <ol>
+        <li>Ouvre WhatsApp sur ton téléphone</li>
+        <li>Va dans <strong>Paramètres > Appareils liés</strong></li>
+        <li>Appuie sur <strong>"Lier un appareil"</strong></li>
+        <li>Entre le code : <strong id="codeHighlight"></strong></li>
+        <li>Attends la confirmation de connexion</li>
+      </ol>
+      <p style="margin-top: 12px; color: #28a745;">🎉 OKITAKOY AI sera en ligne 24/7 !</p>
+    </div>
+
+    <div class="error" id="error"></div>
+
+    <div class="features">
+      <div class="feature">
+        <i>🤖</i>
+        <span>3 IA en rotation</span>
+      </div>
+      <div class="feature">
+        <i>💾</i>
+        <span>Sauvegarde auto</span>
+      </div>
+      <div class="feature">
+        <i>⚡</i>
+        <span>24h/24 7j/7</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2025 OKITAKOY AI - Pour BANDAKO PROGRAMMER
+    </div>
+  </div>
+
+  <script>
+    async function generateCode() {
+      const phoneInput = document.getElementById('phoneNumber');
+      const phoneNumber = phoneInput.value.trim();
+      const generateBtn = document.getElementById('generateBtn');
+      const loading = document.getElementById('loading');
+      const codeContainer = document.getElementById('codeContainer');
+      const codeDisplay = document.getElementById('codeDisplay');
+      const instructions = document.getElementById('instructions');
+      const codeHighlight = document.getElementById('codeHighlight');
+      const error = document.getElementById('error');
+
+      // Reset displays
+      codeContainer.style.display = 'none';
+      instructions.style.display = 'none';
+      error.style.display = 'none';
+      
+      if (!phoneNumber) {
+        showError('Veuillez entrer ton numéro WhatsApp');
+        return;
+      }
+
+      // Disable button and show loading
+      generateBtn.disabled = true;
+      loading.style.display = 'block';
+
+      try {
+        const response = await fetch(`/pair?number=${encodeURIComponent(phoneNumber)}`);
+        const data = await response.json();
+
+        if (data.success) {
+          // Afficher le code
+          codeDisplay.textContent = data.code;
+          codeHighlight.textContent = data.code;
+          codeContainer.style.display = 'block';
+          instructions.style.display = 'block';
+          
+          // Cacher le chargement
+          loading.style.display = 'none';
+          generateBtn.disabled = false;
+          
+          // Message de succès
+          showSuccess('Code généré ! Suis les instructions ci-dessus.');
+        } else {
+          showError(data.error || 'Erreur lors de la génération du code');
+          generateBtn.disabled = false;
+          loading.style.display = 'none';
+        }
+      } catch (err) {
+        showError('Erreur de connexion au serveur. Réessaie.');
+        console.error(err);
+        generateBtn.disabled = false;
+        loading.style.display = 'none';
+      }
+    }
+
+    function showError(message) {
+      const error = document.getElementById('error');
+      error.textContent = message;
+      error.style.display = 'block';
+      setTimeout(() => {
+        error.style.display = 'none';
+      }, 5000);
+    }
+
+    function showSuccess(message) {
+      // Optionnel: toast de succès
+      console.log(message);
+    }
+
+    // Validation en temps réel
+    document.getElementById('phoneNumber').addEventListener('input', function(e) {
+      this.value = this.value.replace(/[^0-9]/g, '');
+    });
+  </script>
+</body>
+</html>
